@@ -14,3 +14,15 @@ export type Category = {
   _id: string;
   name: string;
 };
+
+export type Order = {
+  _id: string;
+  listingId: string;
+  listingTitle: string;
+  listingImage: string;
+  amount: number;
+  status: string; // pending, confirmed, shipped, delivered, cancelled or refunded
+  paymentStatus: string; // unpaid, paid, failed or refunded
+  shippingAddress: { name: string; phone: string; address: string; city: string };
+  createdAt: string;
+};
