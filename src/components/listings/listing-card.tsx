@@ -1,12 +1,13 @@
 import { ImageOff } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import type { Listing } from "@/lib/types";
 
 export function ListingCard({ listing }: { listing: Listing }) {
   const photo = listing.images[0]; // the first photo, or undefined
 
   return (
-    <li className="flex flex-col overflow-hidden rounded-xl border">
+    <li className="relative flex flex-col overflow-hidden rounded-xl border hover:border-primary">
       <div className="relative aspect-4/3 bg-muted">
         {photo ? (
           <Image
@@ -27,7 +28,12 @@ export function ListingCard({ listing }: { listing: Listing }) {
       </div>
 
       <div className="p-4">
-        <h2 className="truncate text-lg font-semibold">{listing.title}</h2>
+        <h2 className="truncate text-lg font-semibold">
+          {/* "after:inset-0" makes the whole card clickable, not only the title */}
+          <Link href={`/listings/${listing._id}`} className="after:absolute after:inset-0">
+            {listing.title}
+          </Link>
+        </h2>
         <p className="mt-1 capitalize">{listing.condition}</p>
         <p className="truncate text-muted-foreground">{listing.location}</p>
       </div>
