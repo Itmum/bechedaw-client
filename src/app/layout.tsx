@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, Hind_Siliguri } from "next/font/google";
+import { Suspense } from "react";
 import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
 import { Toaster } from "@/components/ui/sonner";
@@ -30,7 +31,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${headingFont.variable} ${textFont.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <Navbar />
+        {/* The navbar needs the page address, so Next.js wants Suspense around it */}
+        <Suspense fallback={<div className="h-16 border-b" />}>
+          <Navbar />
+        </Suspense>
         {children}
         <Footer />
         <Toaster theme="light" position="top-center" />
