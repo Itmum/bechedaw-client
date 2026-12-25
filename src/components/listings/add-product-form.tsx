@@ -1,18 +1,50 @@
 "use client";
 
-import type { SubmitEvent } from "react";
+import { type SubmitEvent, useState } from "react";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { authClient } from "@/lib/auth-client";
 
 export function AddProductForm() {
-  function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
+  const [isLoading, setIsLoading] = useState(false);
+
+  async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault(); // don't reload the page
 
+    const form = event.currentTarget;
+
     // Object.fromEntries makes one object from all inputs: { title: "...", price: "..." }
-    const product = Object.fromEntries(new FormData(event.currentTarget));
-    console.log(product); // for now we only look at the inputs
+    const product = Object.fromEntries(new FormData(form));
+
+    setIsLoading(true);
+    try {
+      // The token tells our server who we are
+      const { data } = await authClient.token();
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/listings`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${data?.token}`,
+        },
+        body: JSON.stringify(product),
+      });
+
+      if (!res.ok) {
+        const { message } = await res.json();
+        toast.error(message);
+        return;
+      }
+
+      toast.success("Your product is waiting for the admin");
+      form.reset(); // make the inputs empty again
+    } catch {
+      toast.error("We could not reach the server. Please try again.");
+    } finally {
+      setIsLoading(false); // runs always, with or without an error
+    }
   }
 
   return (
@@ -37,8 +69,8 @@ export function AddProductForm() {
         <Textarea id="description" name="description" rows={5} required />
       </div>
 
-      <Button type="submit" className="h-12 text-base">
-        Add product
+      <Button type="submit" disabled={isLoading} className="h-12 text-base">
+        {isLoading ? "Adding product..." : "Add product"}
       </Button>
     </form>
   );
