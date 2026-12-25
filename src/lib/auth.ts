@@ -1,12 +1,23 @@
 // Login settings. This file runs only on the server.
 // Docs: https://www.better-auth.com/docs/installation
 import { mongodbAdapter } from "@better-auth/mongo-adapter";
+import { attachDatabasePool } from "@vercel/functions";
 import { betterAuth } from "better-auth";
 import { APIError } from "better-auth/api";
 import { jwt } from "better-auth/plugins";
 import { MongoClient, ObjectId } from "mongodb";
 
 const client = new MongoClient(process.env.MONGODB_URI as string);
+
+// Vercel can pause our app. This closes unused connections before that.
+attachDatabasePool(client);
+
+// Connect first, so Vercel can't pause the app in the middle of connecting.
+// "next build" doesn't need the database, so we skip it there.
+if (process.env.NEXT_PHASE !== "phase-production-build") {
+  await client.connect();
+}
+
 const db = client.db(process.env.DB_NAME);
 
 export const auth = betterAuth({
