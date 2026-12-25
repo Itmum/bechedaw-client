@@ -1,6 +1,8 @@
 import { ImageOff } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Button } from "@/components/ui/button";
 import type { Listing } from "@/lib/types";
 
 export async function ListingDetails({ params }: Pick<PageProps<"/listings/[id]">, "params">) {
@@ -48,6 +50,10 @@ export async function ListingDetails({ params }: Pick<PageProps<"/listings/[id]"
             <dd className="font-medium">{listing.location}</dd>
           </div>
         </dl>
+
+        <Button render={<Link href={`/checkout/${listing._id}`} />} nativeButton={false} className="mt-8 h-12 px-8 text-base">
+          Buy now
+        </Button>
 
         <h2 className="mt-8 text-xl font-semibold">Description</h2>
         <p className="mt-2 whitespace-pre-line">{listing.description}</p>
