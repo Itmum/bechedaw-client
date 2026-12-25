@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { authClient } from "@/lib/auth-client";
+import { uploadPhoto } from "@/lib/upload-photo";
 import type { Category } from "@/lib/types";
 
 export function AddProductForm({ categories }: { categories: Category[] }) {
@@ -19,9 +20,14 @@ export function AddProductForm({ categories }: { categories: Category[] }) {
 
     // Object.fromEntries makes one object from all inputs: { title: "...", price: "..." }
     const product = Object.fromEntries(new FormData(form));
+    const photo = product.photo as File;
 
     setIsLoading(true);
     try {
+      // First upload the photo, then save the product with the link of the photo
+      const image = await uploadPhoto(photo);
+      if (!image) return;
+
       // The token tells our server who we are
       const { data } = await authClient.token();
       const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/listings`, {
@@ -30,7 +36,7 @@ export function AddProductForm({ categories }: { categories: Category[] }) {
           "Content-Type": "application/json",
           Authorization: `Bearer ${data?.token}`,
         },
-        body: JSON.stringify(product),
+        body: JSON.stringify({ ...product, image }),
       });
 
       if (!res.ok) {
@@ -91,6 +97,11 @@ export function AddProductForm({ categories }: { categories: Category[] }) {
       <div className="grid gap-2">
         <Label htmlFor="description">Description</Label>
         <Textarea id="description" name="description" rows={5} required />
+      </div>
+
+      <div className="grid gap-2">
+        <Label htmlFor="photo">Photo (smaller than 4 MB)</Label>
+        <Input id="photo" name="photo" type="file" accept="image/*" required className="h-11" />
       </div>
 
       <Button type="submit" disabled={isLoading} className="h-12 text-base">
