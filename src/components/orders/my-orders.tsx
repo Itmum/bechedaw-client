@@ -1,3 +1,4 @@
+import { OrderStatusButton } from "@/components/orders/order-status-button";
 import { StatusLabel } from "@/components/orders/status-label";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { getFromServer } from "@/lib/get-from-server";
@@ -24,6 +25,7 @@ export async function MyOrders() {
             <TableHead className="px-4">Price</TableHead>
             <TableHead className="px-4">Payment</TableHead>
             <TableHead className="px-4">Status</TableHead>
+            <TableHead className="px-4">Action</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -36,6 +38,11 @@ export async function MyOrders() {
               </TableCell>
               <TableCell className="px-4 py-3">
                 <StatusLabel status={order.status} />
+              </TableCell>
+              <TableCell className="px-4 py-3">
+                {order.status === "shipped" && (
+                  <OrderStatusButton orderId={order._id} status="delivered" text="I received it" />
+                )}
               </TableCell>
             </TableRow>
           ))}
