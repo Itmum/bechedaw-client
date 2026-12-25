@@ -1,7 +1,12 @@
-export default function ListingDetailsPage() {
+import { Suspense } from "react";
+import { ListingDetails } from "@/components/listings/listing-details";
+
+export default function ListingDetailsPage({ params }: PageProps<"/listings/[id]">) {
   return (
     <main className="mx-auto w-full max-w-7xl px-4 py-14">
-      <h1 className="text-3xl font-bold">Product details</h1>
+      <Suspense fallback={<p>Loading...</p>}>
+        <ListingDetails params={params} />
+      </Suspense>
     </main>
   );
 }
