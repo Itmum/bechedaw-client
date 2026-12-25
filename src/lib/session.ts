@@ -11,3 +11,12 @@ export async function requireRole(role: "user" | "seller" | "admin") {
 
   return session.user;
 }
+
+// Use it when every logged in person can see the page
+export async function requireLogin() {
+  const session = await auth.api.getSession({ headers: await headers() });
+
+  if (!session) redirect("/login");
+
+  return session.user;
+}
