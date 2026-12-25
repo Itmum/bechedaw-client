@@ -1,21 +1,38 @@
 "use client";
 
-import type { SubmitEvent } from "react";
+import { useRouter } from "next/navigation";
+import { type SubmitEvent, useState } from "react";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { authClient } from "@/lib/auth-client";
 
 export function RegisterForm() {
-  function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
+  const router = useRouter();
+  const [isLoading, setIsLoading] = useState(false);
+
+  async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault(); // don't reload the page
 
     // Read the inputs by their name
     const form = new FormData(event.currentTarget);
-    const name = form.get("name");
-    const email = form.get("email");
+    const name = String(form.get("name"));
+    const email = String(form.get("email"));
+    const password = String(form.get("password"));
 
-    // For now we only look at the inputs. We never print the password.
-    console.log({ name, email });
+    // Ask Better Auth to create the account
+    setIsLoading(true);
+    const { error } = await authClient.signUp.email({ name, email, password, role: "user" });
+    setIsLoading(false);
+
+    if (error) {
+      toast.error(error.message || "We could not create your account");
+      return;
+    }
+
+    toast.success("Your account is ready");
+    router.push("/");
   }
 
   return (
@@ -35,8 +52,8 @@ export function RegisterForm() {
         <Input id="password" name="password" type="password" autoComplete="new-password" required className="h-11" />
       </div>
 
-      <Button type="submit" className="h-12 text-base">
-        Register
+      <Button type="submit" disabled={isLoading} className="h-12 text-base">
+        {isLoading ? "Creating account..." : "Register"}
       </Button>
     </form>
   );
