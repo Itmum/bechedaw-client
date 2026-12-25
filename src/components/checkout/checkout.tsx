@@ -1,10 +1,11 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
+import { AddressForm } from "@/components/checkout/address-form";
 import { requireLogin } from "@/lib/session";
 import type { Listing } from "@/lib/types";
 
 export async function Checkout({ params }: Pick<PageProps<"/checkout/[id]">, "params">) {
-  await requireLogin();
+  const user = await requireLogin();
   const { id } = await params; // the id of the product
 
   const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/listings/${id}`);
@@ -14,6 +15,8 @@ export async function Checkout({ params }: Pick<PageProps<"/checkout/[id]">, "pa
 
   return (
     <div className="mt-8 grid gap-10 md:grid-cols-2">
+      <AddressForm listingId={listing._id} name={user.name} />
+
       <section className="h-fit rounded-xl border p-5">
         <h2 className="text-xl font-semibold">Your product</h2>
 
