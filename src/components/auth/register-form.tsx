@@ -29,6 +29,7 @@ export function RegisterForm() {
     const name = String(form.get("name"));
     const email = String(form.get("email"));
     const password = String(form.get("password"));
+    const role = String(form.get("role")); // "user" or "seller"
 
     // Stop here if the password is too weak
     const problem = checkPassword(password);
@@ -37,7 +38,7 @@ export function RegisterForm() {
 
     // Ask Better Auth to create the account
     setIsLoading(true);
-    const { error } = await authClient.signUp.email({ name, email, password, role: "user" });
+    const { error } = await authClient.signUp.email({ name, email, password, role });
     setIsLoading(false);
 
     if (error) {
@@ -51,6 +52,19 @@ export function RegisterForm() {
 
   return (
     <form onSubmit={handleSubmit} className="mt-8 grid gap-5">
+      <fieldset>
+        <legend className="text-sm font-medium">What do you want to do?</legend>
+        <div className="mt-2 grid grid-cols-2 gap-3">
+          <label className="flex cursor-pointer items-center gap-2 rounded-lg border p-3 has-checked:border-primary has-checked:bg-primary/5">
+            <input type="radio" name="role" value="user" defaultChecked className="accent-primary" />I want to buy
+          </label>
+          <label className="flex cursor-pointer items-center gap-2 rounded-lg border p-3 has-checked:border-primary has-checked:bg-primary/5">
+            <input type="radio" name="role" value="seller" className="accent-primary" />I want to sell
+          </label>
+        </div>
+        <p className="mt-2 text-sm text-muted-foreground">An admin checks every new seller.</p>
+      </fieldset>
+
       <div className="grid gap-2">
         <Label htmlFor="name">Name</Label>
         <Input id="name" name="name" autoComplete="name" required className="h-11" />
