@@ -1,4 +1,5 @@
 import { headers } from "next/headers";
+import { ApproveButtons } from "@/components/admin/approve-buttons";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { auth } from "@/lib/auth";
 import { requireRole } from "@/lib/session";
@@ -44,6 +45,7 @@ export async function AdminListings() {
             <TableHead className="px-4">Price</TableHead>
             <TableHead className="px-4">Location</TableHead>
             <TableHead className="px-4">Status</TableHead>
+            <TableHead className="px-4">Action</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -56,6 +58,9 @@ export async function AdminListings() {
                 <span className={`rounded-md px-2 py-1 text-sm font-medium capitalize ${statusColors[listing.status]}`}>
                   {listing.status}
                 </span>
+              </TableCell>
+              <TableCell className="px-4 py-3">
+                {listing.status === "pending" && <ApproveButtons listingId={listing._id} />}
               </TableCell>
             </TableRow>
           ))}
