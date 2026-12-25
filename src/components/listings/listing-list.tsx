@@ -2,9 +2,9 @@ import { ListingCard } from "@/components/listings/listing-card";
 import type { Listing } from "@/lib/types";
 
 // Asks our Express server for the listings
-async function getListings(search: string): Promise<Listing[] | null> {
+async function getListings(search: string, category: string): Promise<Listing[] | null> {
   try {
-    const query = new URLSearchParams({ search }); // makes "search=iphone"
+    const query = new URLSearchParams({ search, category }); // makes "search=iphone&category=ID"
     const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/listings?${query}`);
     if (!res.ok) return null;
     return await res.json();
@@ -14,8 +14,8 @@ async function getListings(search: string): Promise<Listing[] | null> {
 }
 
 export async function ListingList({ searchParams }: Pick<PageProps<"/listings">, "searchParams">) {
-  const { search = "" } = await searchParams;
-  const listings = await getListings(String(search));
+  const { search = "", category = "" } = await searchParams;
+  const listings = await getListings(String(search), String(category));
 
   if (!listings) {
     return <p className="mt-8">We could not load the listings. Please try again later.</p>;

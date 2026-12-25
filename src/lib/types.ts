@@ -8,3 +8,8 @@ export type Listing = {
   location: string;
   images: string[];
 };
+
+export type Category = {
+  _id: string;
+  name: string;
+};
