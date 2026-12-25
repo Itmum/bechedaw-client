@@ -16,6 +16,17 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { authClient } from "@/lib/auth-client";
 
+// Every role has its own links
+const roleLinks: Record<string, { href: string; label: string }[]> = {
+  user: [{ href: "/dashboard/user/orders", label: "My Orders" }],
+  seller: [
+    { href: "/dashboard/seller/listings/create", label: "Add Product" },
+    { href: "/dashboard/seller/sales", label: "My Sales" },
+    { href: "/dashboard/user/orders", label: "My Orders" },
+  ],
+  admin: [{ href: "/dashboard/admin/listings", label: "Manage Listings" }],
+};
+
 export function AccountMenu() {
   const router = useRouter();
   const { data: session, isPending } = authClient.useSession(); // who is logged in?
@@ -40,6 +51,7 @@ export function AccountMenu() {
   }
 
   const { name, email, role } = session.user;
+  const links = roleLinks[role ?? "user"] ?? [];
 
   async function handleLogout() {
     const { error } = await authClient.signOut();
@@ -67,6 +79,12 @@ export function AccountMenu() {
             <p className="capitalize">{role}</p>
           </DropdownMenuLabel>
         </DropdownMenuGroup>
+        <DropdownMenuSeparator />
+        {links.map((link) => (
+          <DropdownMenuItem key={link.href} render={<Link href={link.href} />}>
+            {link.label}
+          </DropdownMenuItem>
+        ))}
         <DropdownMenuSeparator />
         <DropdownMenuItem onClick={handleLogout}>
           <LogOut /> Logout
