@@ -7,6 +7,7 @@ export type Listing = {
   condition: string;
   location: string;
   images: string[];
+  status: string; // pending, active, rejected or sold
 };
 
 export type Category = {
