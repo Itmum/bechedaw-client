@@ -1,17 +1,7 @@
 import Form from "next/form";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import type { Category } from "@/lib/types";
-
-async function getCategories(): Promise<Category[]> {
-  try {
-    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/categories`);
-    if (!res.ok) return [];
-    return await res.json();
-  } catch {
-    return []; // the server is not running
-  }
-}
+import { getCategories } from "@/lib/categories";
 
 // The form puts the choices in the address: /listings?search=iphone&category=ID
 export async function SearchBox({ searchParams }: Pick<PageProps<"/listings">, "searchParams">) {

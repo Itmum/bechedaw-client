@@ -7,8 +7,9 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { authClient } from "@/lib/auth-client";
+import type { Category } from "@/lib/types";
 
-export function AddProductForm() {
+export function AddProductForm({ categories }: { categories: Category[] }) {
   const [isLoading, setIsLoading] = useState(false);
 
   async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
@@ -52,6 +53,29 @@ export function AddProductForm() {
       <div className="grid gap-2">
         <Label htmlFor="title">Title</Label>
         <Input id="title" name="title" maxLength={80} required className="h-11" />
+      </div>
+
+      <div className="grid gap-2">
+        <Label htmlFor="categoryId">Category</Label>
+        <select id="categoryId" name="categoryId" required className="h-11 rounded-lg border bg-background px-3">
+          <option value="">Choose a category</option>
+          {categories.map((category) => (
+            <option key={category._id} value={category._id}>
+              {category.name}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      <div className="grid gap-2">
+        <Label htmlFor="condition">Condition</Label>
+        <select id="condition" name="condition" required className="h-11 rounded-lg border bg-background px-3">
+          <option value="">Choose a condition</option>
+          <option value="new">New</option>
+          <option value="like-new">Like new</option>
+          <option value="used">Used</option>
+          <option value="refurbished">Refurbished</option>
+        </select>
       </div>
 
       <div className="grid gap-2">

@@ -1,14 +1,24 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { AddProductForm } from "@/components/listings/add-product-form";
+import { getCategories } from "@/lib/categories";
 
 export const metadata: Metadata = { title: "Add Product | Bechedaw" };
+
+// The form needs the categories from our server
+async function AddProduct() {
+  const categories = await getCategories();
+  return <AddProductForm categories={categories} />;
+}
 
 export default function AddProductPage() {
   return (
     <main className="mx-auto w-full max-w-xl px-4 py-14">
       <h1 className="text-3xl font-bold">Add a product</h1>
       <p className="mt-2 text-muted-foreground">An admin checks every product before buyers can see it.</p>
-      <AddProductForm />
+      <Suspense fallback={<p className="mt-8">Loading...</p>}>
+        <AddProduct />
+      </Suspense>
     </main>
   );
 }
