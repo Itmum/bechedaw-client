@@ -1,6 +1,7 @@
 "use client";
 
-import { Menu, Tag, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -46,7 +47,7 @@ export function Navbar() {
     <header className="sticky top-0 z-10 border-b bg-background">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4">
         <Link href="/" className="flex items-center gap-2 font-heading text-2xl font-bold">
-          <Tag className="size-7 fill-tag" aria-hidden="true" />
+          <Image src="/resource/logo.svg" alt="" width={32} height={32} />
           Bechedaw
         </Link>
 

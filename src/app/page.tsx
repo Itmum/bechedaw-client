@@ -1,3 +1,9 @@
+import { Hero } from "@/components/home/hero";
+
 export default function HomePage() {
-  return <h1>Bechedaw</h1>;
+  return (
+    <main>
+      <Hero />
+    </main>
+  );
 }
