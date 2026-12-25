@@ -1,0 +1,27 @@
+import Image from "next/image";
+import type { Listing } from "@/lib/types";
+
+export function ListingCard({ listing }: { listing: Listing }) {
+  return (
+    <li className="flex flex-col overflow-hidden rounded-xl border">
+      <div className="relative aspect-4/3">
+        <Image
+          src={listing.images[0]}
+          alt={listing.title}
+          fill
+          sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+          className="object-cover"
+        />
+        <p className="absolute bottom-3 left-3 rounded-md bg-tag px-3 py-1 font-heading text-lg font-bold">
+          ৳{listing.price.toLocaleString("en-US")}
+        </p>
+      </div>
+
+      <div className="p-4">
+        <h2 className="truncate text-lg font-semibold">{listing.title}</h2>
+        <p className="mt-1 capitalize">{listing.condition}</p>
+        <p className="truncate text-muted-foreground">{listing.location}</p>
+      </div>
+    </li>
+  );
+}

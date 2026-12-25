@@ -1,3 +1,4 @@
+import { ListingCard } from "@/components/listings/listing-card";
 import type { Listing } from "@/lib/types";
 
 // Asks our Express server for the listings
@@ -23,12 +24,9 @@ export async function ListingList() {
   }
 
   return (
-    <ul className="mt-8 divide-y border-y">
+    <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
       {listings.map((listing) => (
-        <li key={listing._id} className="flex justify-between gap-4 py-3">
-          <span>{listing.title}</span>
-          <span className="font-semibold">৳{listing.price.toLocaleString("en-US")}</span>
-        </li>
+        <ListingCard key={listing._id} listing={listing} />
       ))}
     </ul>
   );
