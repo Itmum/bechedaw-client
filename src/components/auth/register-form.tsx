@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { type SubmitEvent, useState } from "react";
 import { toast } from "sonner";
@@ -26,17 +27,15 @@ export function RegisterForm() {
 
     // Read the inputs by their name
     const form = new FormData(event.currentTarget);
-    const name = String(form.get("name"));
+    const name = String(form.get("name")).trim();
     const email = String(form.get("email"));
     const password = String(form.get("password"));
-    const role = String(form.get("role")); // "user" or "seller"
+    const role = String(form.get("role"));
 
-    // Stop here if the password is too weak
     const problem = checkPassword(password);
     setPasswordError(problem);
     if (problem) return;
 
-    // Ask Better Auth to create the account
     setIsLoading(true);
     const { error } = await authClient.signUp.email({ name, email, password, role });
     setIsLoading(false);
@@ -95,6 +94,13 @@ export function RegisterForm() {
       <Button type="submit" disabled={isLoading} className="h-12 text-base">
         {isLoading ? "Creating account..." : "Register"}
       </Button>
+
+      <p className="text-center">
+        Already have an account?{" "}
+        <Link href="/login" className="font-medium text-primary hover:underline">
+          Login
+        </Link>
+      </p>
     </form>
   );
 }
