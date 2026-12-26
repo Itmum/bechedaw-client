@@ -7,7 +7,7 @@ export async function requireRole(role: "user" | "seller" | "admin") {
   const session = await auth.api.getSession({ headers: await headers() });
 
   if (!session) redirect("/login"); // not logged in
-  if (session.user.role !== role) redirect("/"); // logged in, but with another role
+  if (session.user.role !== role) redirect("/unauthorized"); // logged in, but with another role
 
   return session.user;
 }
