@@ -46,3 +46,11 @@ export type User = {
   sellerStatus?: string; // pending, approved or rejected
   isBanned?: boolean;
 };
+
+export type Stats = {
+  users: number;
+  products: number;
+  orders: number;
+  money: number;
+  categories: { name: string; products: number }[];
+};
