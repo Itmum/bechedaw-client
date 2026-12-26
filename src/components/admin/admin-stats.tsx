@@ -1,3 +1,4 @@
+import { CategoryChart } from "@/components/admin/category-chart";
 import { getFromServer } from "@/lib/get-from-server";
 import { requireRole } from "@/lib/session";
 import type { Stats } from "@/lib/types";
@@ -27,6 +28,8 @@ export async function AdminStats() {
           </div>
         ))}
       </div>
+
+      <CategoryChart categories={stats.categories} />
     </>
   );
 }
