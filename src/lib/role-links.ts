@@ -2,6 +2,7 @@
 export const roleLinks: Record<string, { href: string; label: string }[]> = {
   user: [{ href: "/dashboard/user/orders", label: "My Orders" }],
   seller: [
+    { href: "/dashboard/seller/listings", label: "My Products" },
     { href: "/dashboard/seller/listings/create", label: "Add Product" },
     { href: "/dashboard/seller/sales", label: "My Sales" },
     { href: "/dashboard/user/orders", label: "My Orders" },

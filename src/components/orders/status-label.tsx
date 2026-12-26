@@ -2,6 +2,8 @@
 const colors: Record<string, string> = {
   pending: "bg-tag",
   unpaid: "bg-tag",
+  active: "bg-green-100 text-green-800",
+  rejected: "bg-red-100 text-red-800",
   paid: "bg-green-100 text-green-800",
   confirmed: "bg-blue-100 text-blue-800",
   shipped: "bg-purple-100 text-purple-800",
