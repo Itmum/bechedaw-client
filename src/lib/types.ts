@@ -37,3 +37,12 @@ export type Review = {
   reviewerName?: string;
   createdAt: string;
 };
+
+export type User = {
+  _id: string;
+  name: string;
+  email: string;
+  role: string; // user, seller or admin
+  sellerStatus?: string; // pending, approved or rejected
+  isBanned?: boolean;
+};
