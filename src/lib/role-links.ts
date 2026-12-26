@@ -1,0 +1,10 @@
+// Every role has its own links. The account menu and the dashboard use them.
+export const roleLinks: Record<string, { href: string; label: string }[]> = {
+  user: [{ href: "/dashboard/user/orders", label: "My Orders" }],
+  seller: [
+    { href: "/dashboard/seller/listings/create", label: "Add Product" },
+    { href: "/dashboard/seller/sales", label: "My Sales" },
+    { href: "/dashboard/user/orders", label: "My Orders" },
+  ],
+  admin: [{ href: "/dashboard/admin/listings", label: "Manage Listings" }],
+};

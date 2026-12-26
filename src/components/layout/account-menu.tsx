@@ -15,17 +15,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { authClient } from "@/lib/auth-client";
-
-// Every role has its own links
-const roleLinks: Record<string, { href: string; label: string }[]> = {
-  user: [{ href: "/dashboard/user/orders", label: "My Orders" }],
-  seller: [
-    { href: "/dashboard/seller/listings/create", label: "Add Product" },
-    { href: "/dashboard/seller/sales", label: "My Sales" },
-    { href: "/dashboard/user/orders", label: "My Orders" },
-  ],
-  admin: [{ href: "/dashboard/admin/listings", label: "Manage Listings" }],
-};
+import { roleLinks } from "@/lib/role-links";
 
 export function AccountMenu() {
   const router = useRouter();
