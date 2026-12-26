@@ -1,3 +1,4 @@
+import { DeleteProductButton } from "@/components/listings/delete-product-button";
 import { StatusLabel } from "@/components/orders/status-label";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { getFromServer } from "@/lib/get-from-server";
@@ -23,6 +24,7 @@ export async function MyProducts() {
             <TableHead className="px-4">Product</TableHead>
             <TableHead className="px-4">Price</TableHead>
             <TableHead className="px-4">Status</TableHead>
+            <TableHead className="px-4">Action</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -32,6 +34,9 @@ export async function MyProducts() {
               <TableCell className="px-4 py-3">৳{listing.price.toLocaleString("en-US")}</TableCell>
               <TableCell className="px-4 py-3">
                 <StatusLabel status={listing.status} />
+              </TableCell>
+              <TableCell className="px-4 py-3">
+                {listing.status !== "sold" && <DeleteProductButton listingId={listing._id} title={listing.title} />}
               </TableCell>
             </TableRow>
           ))}
