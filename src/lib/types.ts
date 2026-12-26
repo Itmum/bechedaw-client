@@ -1,6 +1,7 @@
 // What one listing looks like when it comes from our server
 export type Listing = {
   _id: string;
+  sellerId: string;
   title: string;
   description: string;
   price: number;
@@ -25,5 +26,13 @@ export type Order = {
   paymentStatus: string; // unpaid, paid, failed or refunded
   isReviewed?: boolean;
   shippingAddress: { name: string; phone: string; address: string; city: string };
+  createdAt: string;
+};
+
+export type Review = {
+  _id: string;
+  rating: number;
+  comment: string;
+  reviewerName?: string;
   createdAt: string;
 };
