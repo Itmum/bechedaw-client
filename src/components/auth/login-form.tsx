@@ -21,16 +21,20 @@ export function LoginForm() {
     const password = String(form.get("password"));
 
     setIsLoading(true);
-    const { error } = await authClient.signIn.email({ email, password });
-    setIsLoading(false);
+    try {
+      const { error } = await authClient.signIn.email({ email, password });
+      if (error) {
+        toast.error(error.message || "We could not log you in");
+        return;
+      }
 
-    if (error) {
-      toast.error(error.message || "We could not log you in");
-      return;
+      toast.success("Welcome back");
+      router.push("/");
+    } catch {
+      toast.error("Please check your internet and try again."); // no answer from the server
+    } finally {
+      setIsLoading(false);
     }
-
-    toast.success("Welcome back");
-    router.push("/");
   }
 
   return (

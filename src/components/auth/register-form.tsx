@@ -37,16 +37,20 @@ export function RegisterForm() {
     if (problem) return;
 
     setIsLoading(true);
-    const { error } = await authClient.signUp.email({ name, email, password, role });
-    setIsLoading(false);
+    try {
+      const { error } = await authClient.signUp.email({ name, email, password, role });
+      if (error) {
+        toast.error(error.message || "We could not create your account");
+        return;
+      }
 
-    if (error) {
-      toast.error(error.message || "We could not create your account");
-      return;
+      toast.success("Your account is ready");
+      router.push("/");
+    } catch {
+      toast.error("Please check your internet and try again."); // no answer from the server
+    } finally {
+      setIsLoading(false);
     }
-
-    toast.success("Your account is ready");
-    router.push("/");
   }
 
   return (
