@@ -23,6 +23,7 @@ export type Order = {
   amount: number;
   status: string; // pending, confirmed, shipped, delivered, cancelled or refunded
   paymentStatus: string; // unpaid, paid, failed or refunded
+  isReviewed?: boolean;
   shippingAddress: { name: string; phone: string; address: string; city: string };
   createdAt: string;
 };

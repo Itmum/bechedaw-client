@@ -1,6 +1,8 @@
+import Link from "next/link";
 import { OrderStatusButton } from "@/components/orders/order-status-button";
 import { PayButton } from "@/components/orders/pay-button";
 import { StatusLabel } from "@/components/orders/status-label";
+import { buttonVariants } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { getFromServer } from "@/lib/get-from-server";
 import { requireLogin } from "@/lib/session";
@@ -44,6 +46,14 @@ export async function MyOrders() {
                 {order.status === "pending" && <PayButton orderId={order._id} />}
                 {order.status === "shipped" && (
                   <OrderStatusButton orderId={order._id} status="delivered" text="I received it" />
+                )}
+                {order.status === "delivered" && !order.isReviewed && (
+                  <Link
+                    href={`/dashboard/user/orders/${order._id}/review`}
+                    className={buttonVariants({ variant: "outline", size: "lg" })}
+                  >
+                    Leave a review
+                  </Link>
                 )}
               </TableCell>
             </TableRow>
