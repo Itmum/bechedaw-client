@@ -2,6 +2,7 @@
 export type Listing = {
   _id: string;
   sellerId: string;
+  categoryId?: string;
   title: string;
   description: string;
   price: number;

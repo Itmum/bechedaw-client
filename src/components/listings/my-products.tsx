@@ -1,5 +1,7 @@
+import Link from "next/link";
 import { DeleteProductButton } from "@/components/listings/delete-product-button";
 import { StatusLabel } from "@/components/orders/status-label";
+import { buttonVariants } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { getFromServer } from "@/lib/get-from-server";
 import { requireRole } from "@/lib/session";
@@ -36,7 +38,17 @@ export async function MyProducts() {
                 <StatusLabel status={listing.status} />
               </TableCell>
               <TableCell className="px-4 py-3">
-                {listing.status !== "sold" && <DeleteProductButton listingId={listing._id} title={listing.title} />}
+                {listing.status !== "sold" && (
+                  <div className="flex gap-2">
+                    <Link
+                      href={`/dashboard/seller/listings/${listing._id}/edit`}
+                      className={buttonVariants({ variant: "outline", size: "lg" })}
+                    >
+                      Edit
+                    </Link>
+                    <DeleteProductButton listingId={listing._id} title={listing.title} />
+                  </div>
+                )}
               </TableCell>
             </TableRow>
           ))}
